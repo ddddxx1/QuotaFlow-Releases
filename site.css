@@ -49,7 +49,7 @@ details:first-child summary {padding-top:0}
 footer {padding:32px 0;gap:22px;flex-wrap:wrap}
 .saving,.companion {color:var(--sub);font-size:16px;max-width:27em}
 .intro,.companion,.hero .note,.example h2 {text-wrap:balance}
-.saving {margin-top:14px}
+.saving {margin-top:14px;text-wrap:pretty}
 .saving strong,.learn {color:var(--accent);font-weight:600}
 .hero-actions {display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:26px 0 12px}
 .hero-actions .button {margin:0}
@@ -59,14 +59,58 @@ footer {padding:32px 0;gap:22px;flex-wrap:wrap}
 .companion a {font-weight:600}
 .example {align-items:center}
 .example h2 {line-height:1.42;margin:10px 0 14px}
-.example>div:first-child p:not(.label) {max-width:21em;margin-bottom:0}
-.timeline {padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--soft);font-variant-numeric:tabular-nums}
-.slot {width:71.42857%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;position:relative;font-size:15px;line-height:1.5;padding-bottom:20px;gap:4px}
-.slot::after {content:"";position:absolute;inset:auto 0 0;height:10px;border-radius:20px;background:currentColor}
-.early {color:var(--accent)}
-.late {margin:24px 0 0 auto;color:var(--sub)}
-.late::after {opacity:.55}
-.row.example p.note {margin:14px 0 0}
+.clock {
+  min-width:0;margin:0;scroll-margin-top:24px;padding:clamp(20px,2.5vw,36px);
+  background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 24px 60px -26px #29265055;font-variant-numeric:tabular-nums;
+  --current:#6358df;--future:#0b967e;--prior:#cbc7fa;
+}
+.clock legend,.clock input {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.clock-head,.track-title,.key {display:flex;align-items:center;justify-content:space-between}
+.clock-head h2 {margin:0;font-size:clamp(19px,2vw,25px)}
+.clock-head small,.prompt,.key,.axis,.result small {color:var(--sub);font-size:14px}
+.prompt {margin:16px 0 7px}
+.clock label {display:block;cursor:pointer;margin-top:18px;border-radius:6px}
+.clock label span {color:inherit}
+.clock input:focus-visible+label {outline:3px solid var(--accent);outline-offset:5px}
+.track-title {font-size:15px;margin-bottom:7px;gap:6px}
+.track-title::before {content:"";width:12px;height:12px;border:1px solid var(--sub);border-radius:50%}
+.track-title strong {margin-left:auto}
+.clock input:checked+label .track-title::before {background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--paper)}
+.clock input:checked+label .track-title,.clock label:hover .track-title,.result strong {color:var(--accent)}
+/* Fourteen half-hour intervals from 07:00 to 14:00, shared by both rows. */
+.track {display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border-radius:7px;overflow:hidden;background:var(--soft);height:32px}
+.before {grid-column:1/5;background:var(--prior)}
+.work {grid-column:5/11;background:var(--current)}
+.next {grid-column:11/-1;background:var(--future)}
+.baseline .work {grid-column:5/12}
+.depleted {grid-column:12/-1;background:#c52e45}
+.clock .track .next,.clock .track .depleted {display:grid;place-items:center;white-space:nowrap;color:white;font-size:13px;font-weight:600}
+.clock .track .next {color:#001310}
+.axis {display:flex;justify-content:space-between;position:relative;margin:5px 0 14px;font-size:13px}
+.axis time:nth-child(2),.axis time:nth-child(3) {position:absolute;transform:translateX(-50%)}
+.axis time:nth-child(2) {left:calc(100% * 2 / 7)}
+.axis time:nth-child(3) {left:calc(100% * 5 / 7)}
+#at7:checked~.result .late,#at9:checked~.result .early {display:none}
+.key {justify-content:center;gap:6%;font-size:13px}
+.key div::before {content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--prior)}
+.key div:nth-child(2)::before {background:var(--current)}
+.key div:last-child::before {background:var(--future)}
+.result {font-weight:600;margin-top:18px;text-align:center;padding:12px 4px;line-height:1.55;border-radius:12px;background:var(--soft)}
+.result strong {font-size:1.28em}
+.result small {font-weight:400}
+.clock .note {margin-top:14px;line-height:1.6}
+.example h3 {font-size:17px;color:var(--accent)}
+.example p,.planning p {max-width:25em}
+.planning h2 {margin-bottom:10px}
+.planning table {width:100%;border-collapse:collapse;font-size:16px;text-align:left;font-variant-numeric:tabular-nums}
+.planning caption {text-align:left;font-weight:600;padding-bottom:10px}
+.planning th,.planning td {border-bottom:1px solid var(--line);padding:10px 0}
+.planning thead th {font-size:14px;color:var(--sub)}
+.planning tbody th {font-weight:400}
+.planning tr>:last-child {text-align:right}
+.planning td:last-child {color:var(--accent);font-weight:600}
+.row.planning .note {margin:16px 0 0;max-width:none}
 #claude {margin:30px 0 8px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:16px}
 @media (max-width:820px) {
   header {height:70px}
@@ -78,7 +122,8 @@ footer {padding:32px 0;gap:22px;flex-wrap:wrap}
   .hero .intro,.saving,.companion {margin-inline:auto}
   .hero-actions {justify-content:center;margin-top:22px}
   .example h2 br {display:none}
-  .example>div:first-child p:not(.label) {max-width:none}
+  .example p,.planning p {max-width:none}
+  .clock {text-align:left;width:100%;max-width:600px;margin:auto}
   figure {max-width:600px;margin:auto}
   .button {margin-top:24px}
 }
@@ -89,15 +134,21 @@ footer {padding:32px 0;gap:22px;flex-wrap:wrap}
   .asset {flex-wrap:wrap}
 }
 @media (max-width:480px) {
-  .hero-actions {gap:16px}
+  .hero-actions {gap:12px}
   .hero-actions .button {padding:11px 16px;font-size:16px}
   .hero .note,.companion {font-size:13px}
-  .timeline {padding:16px 12px}
-  .slot {font-size:clamp(12px,3.55vw,15px)}
-  .slot::after {height:8px}
+  .clock {padding:18px 14px;border-radius:18px}
+  .clock-head small,.key,.clock .note {font-size:12px}
+  .track-title,.planning table,.planning thead th {font-size:14px}
+  .result {font-size:15px}
+  .key {gap:4%}
+  .key div::before {margin-right:4px}
 }
 @media (max-width:360px) {
   .example h2 br {display:initial}
+  .planning table,.planning thead th,.track-title {font-size:13px}
+  .clock .track .depleted {font-size:12px}
+  .hero-actions .button {padding-inline:10px;font-size:15px;gap:6px}
 }
 @media (prefers-color-scheme:dark) {
   :root {--ink:#f7f7ff;--sub:#c0c3d7;--paper:#121320;--accent:#b4adff;--soft:#292943;--line:#333650;--glow:#302d60}
