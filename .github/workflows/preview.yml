@@ -15,9 +15,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for name in QuotaFlow-0.2.0-aarch64.dmg QuotaFlow-0.2.0-verification.zip; do
-            gh api "repos/$GITHUB_REPOSITORY/contents/$name?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "$name"
-          done
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/ddddxx1/QuotaFlow-Releases.git "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- QuotaFlow-0.2.0-aarch64.dmg QuotaFlow-0.2.0-verification.zip
           echo '4f9f4350ce90fe590411992feb0ec0d22dd3da8954c023d88f8b1fec81116f5a  QuotaFlow-0.2.0-aarch64.dmg' | sha256sum -c
           echo '47d864a0155ce4488f6d96dca83b680f307da47c0ee6c531065ef2f6e21e0fe0  QuotaFlow-0.2.0-verification.zip' | sha256sum -c
           unzip -q QuotaFlow-0.2.0-verification.zip
