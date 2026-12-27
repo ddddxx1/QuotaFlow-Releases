@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="api" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>意见反馈 · QuotaFlow</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="feedback.css">
+<script defer src="feedback.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="icon.png" width="42" height="42" alt="">QuotaFlow</a><a href="./">返回官网 ↗</a></header>
+<main class="feedback-grid">
+<section>
+<p class="label">QUOTAFLOW　/　反馈中心</p>
+<h1>说说你的<br><span>使用体验</span></h1>
+<p class="intro">遇到问题，或有个好主意？<br>告诉我们发生了什么，以及你期待的结果。</p>
+<p class="privacy">无需注册。反馈和截图由 Cloudflare 托管，仅供维护者处理，不会发布到 GitHub。请勿填写密码、密钥或账户信息，截图请先打码。<br>为防止滥用，服务端会短期保存按日变化的网络地址摘要。托管方可能处理访问日志。</p>
+</section>
+<section class="sheet">
+<div class="tabs"><button id="write" aria-pressed="true">提交反馈</button><button id="track" aria-pressed="false">查询进度</button></div>
+<p id="offline" role="status">反馈服务正在配置，暂未开放提交。请稍后再来，请勿在公开仓库上传私人信息。</p>
+<form id="send" hidden>
+<div class="fields">
+<label>反馈类型<select name="kind"><option>问题反馈</option><option>功能建议</option><option>界面体验</option><option>其他反馈</option></select></label>
+<label>相关服务<select name="product"><option>QuotaFlow</option><option>Codex</option><option>Claude Code</option></select></label>
+</div>
+<label>标题<input name="title" required maxlength="90" placeholder="一句话概括问题或建议"></label>
+<label>详细描述<textarea name="detail" required minlength="5" maxlength="4000" rows="5" placeholder="你进行了哪些操作？看到了什么结果？"></textarea></label>
+<div class="fields">
+<label>软件版本<input name="version" value="0.2.0" maxlength="24"></label>
+<label>macOS 版本<input name="system" maxlength="32" placeholder="例如 15.7.5"></label>
+</div>
+<label>联系邮箱（选填）<input type="email" name="email" maxlength="160" placeholder="仅用于跟进这条反馈"></label>
+<label>截图（选填）<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p class="note">支持一张 PNG、JPEG 或 WebP，最大 8 MB。上传前会在本机压缩并移除元数据。</p>
+<img id="preview" alt="准备提交的截图" hidden>
+<label class="trap" aria-hidden="true">请留空<input name="website" tabindex="-1" autocomplete="off"></label>
+<button type="submit" class="button">提交反馈 →</button>
+</form>
+<form id="lookup" hidden>
+<label>私密查询码<input name="code" required maxlength="64" autocomplete="off" placeholder="粘贴提交成功后获得的查询码"></label>
+<button type="submit" class="button">查询进度</button>
+</form>
+<div id="receipt" hidden>
+<h2>反馈已收到</h2><p id="number"></p><p>请保存私密查询码，用于查看处理进度。丢失后无法找回，请勿公开分享。</p>
+<input id="code" readonly aria-label="私密查询码"><button id="copy">复制查询码</button>
+</div>
+<p id="result" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer>QuotaFlow · 反馈中心<a href="./#privacy">隐私说明</a></footer>
+</body></html>
