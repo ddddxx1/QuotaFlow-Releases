@@ -1,0 +1,38 @@
+name: Publish verified 0.2.0 preview
+on:
+  push:
+    branches: [publish-0.2.0]
+permissions:
+  contents: write
+jobs:
+  preview:
+    if: github.repository == 'ddddxx1/QuotaFlow-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify release files and publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for name in QuotaFlow-0.2.0-aarch64.dmg QuotaFlow-0.2.0-verification.zip; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/$name?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "$name"
+          done
+          echo '4f9f4350ce90fe590411992feb0ec0d22dd3da8954c023d88f8b1fec81116f5a  QuotaFlow-0.2.0-aarch64.dmg' | sha256sum -c
+          echo '47d864a0155ce4488f6d96dca83b680f307da47c0ee6c531065ef2f6e21e0fe0  QuotaFlow-0.2.0-verification.zip' | sha256sum -c
+          unzip -q QuotaFlow-0.2.0-verification.zip
+          openssl dgst -sha256 -verify public.pem -signature SHA256SUMS.sig SHA256SUMS
+          cat > notes.md <<'END'
+          适用于 Apple Silicon Mac 的免费预览版。请选择 **QuotaFlow-0.2.0-aarch64.dmg**。自动生成的 Source code 包只含公开资料。
+
+          - 支持 Codex 额度管理与 Claude Code 本地只读状态栏。Claude Code 接入仅通过模拟测试，未验证真实账户。
+          - Codex 限单个 ChatGPT Plus 账户和 300 分钟主窗口。自动激活默认关闭，手动和自动激活都可能消耗额度。请遵守服务规则，不与旧脚本同时运行。
+          - 本地临时签名，**未经 Apple 公证**。无 Intel 版或在线更新源。真实激活、最低系统版本和长期稳定性仍待验证。服务条款适用范围、部分依赖署名及 SDK 许可仍待复核。
+
+          DMG SHA-256 `4f9f4350ce90fe590411992feb0ec0d22dd3da8954c023d88f8b1fec81116f5a`
+
+          验证资料 ZIP 含签名清单、公钥和第三方许可。清单还包含未公开分发的更新文件。请核对来源与哈希，保留系统保护。
+
+          [安装与隐私说明](https://github.com/ddddxx1/QuotaFlow-Releases#readme) · [用户反馈](https://ddddxx1.github.io/QuotaFlow-Releases/feedback.html)
+          END
+          gh release create v0.2.0 QuotaFlow-0.2.0-aarch64.dmg QuotaFlow-0.2.0-verification.zip --repo "$GITHUB_REPOSITORY" --target main --prerelease --title "QuotaFlow 0.2.0 · macOS 免费预览版" --notes-file notes.md
